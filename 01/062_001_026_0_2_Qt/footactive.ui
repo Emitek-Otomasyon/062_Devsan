@@ -23,7 +23,7 @@
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">image: url(:/Images/ayak_grubu_aktif.jpg);</string>
+    <string notr="true">image: url(:/Images/ayakgrubu_aktif.png);</string>
    </property>
    <property name="text">
     <string/>

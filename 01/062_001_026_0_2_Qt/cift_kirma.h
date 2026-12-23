@@ -4,7 +4,7 @@
 //#include <QWidget>
 #include <view.h>
 #include <QProcess>
-
+#include "view_camera.h"
 namespace Ui {
 class cift_kirma;
 }

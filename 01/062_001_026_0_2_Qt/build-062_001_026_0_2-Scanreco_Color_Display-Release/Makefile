@@ -54,29 +54,29 @@ SOURCES       = ../main.cpp \
 		../scanrecoviewmaster.cpp \
 		../tek_kirma.cpp \
 		../cift_kirma.cpp \
-		../startup.cpp \
-		../footactive.cpp qrc_fonts.cpp \
+		../footactive.cpp \
+		../goruntu.cpp qrc_fonts.cpp \
 		qrc_images.cpp \
 		moc_scanrecotemplate.cpp \
 		moc_tek_kirma.cpp \
 		moc_cift_kirma.cpp \
-		moc_startup.cpp \
-		moc_footactive.cpp
+		moc_footactive.cpp \
+		moc_goruntu.cpp
 OBJECTS       = main.o \
 		scanrecotemplate.o \
 		configuration.o \
 		scanrecoviewmaster.o \
 		tek_kirma.o \
 		cift_kirma.o \
-		startup.o \
 		footactive.o \
+		goruntu.o \
 		qrc_fonts.o \
 		qrc_images.o \
 		moc_scanrecotemplate.o \
 		moc_tek_kirma.o \
 		moc_cift_kirma.o \
-		moc_startup.o \
-		moc_footactive.o
+		moc_footactive.o \
+		moc_goruntu.o
 DIST          = ../../../../Scanreco_SDK/qt/mkspecs/features/spec_pre.prf \
 		../../../../Scanreco_SDK/qt/mkspecs/common/shell-unix.conf \
 		../../../../Scanreco_SDK/qt/mkspecs/common/unix.conf \
@@ -133,16 +133,16 @@ DIST          = ../../../../Scanreco_SDK/qt/mkspecs/features/spec_pre.prf \
 		../scanrecoviewmaster.h \
 		../tek_kirma.h \
 		../cift_kirma.h \
-		../view_camera.h \
-		../startup.h \
-		../footactive.h ../main.cpp \
+		../footactive.h \
+		../goruntu.h \
+		../view_camera.h ../main.cpp \
 		../scanrecotemplate.cpp \
 		../configuration.cpp \
 		../scanrecoviewmaster.cpp \
 		../tek_kirma.cpp \
 		../cift_kirma.cpp \
-		../startup.cpp \
-		../footactive.cpp
+		../footactive.cpp \
+		../goruntu.cpp
 QMAKE_TARGET  = Scanreco_Scheme
 DESTDIR       = #avoid trailing-slash linebreak
 TARGET        = Scanreco_Scheme
@@ -170,7 +170,7 @@ first: all
 
 ####### Build rules
 
-$(TARGET): $(HOME)/Scanreco_SDK/library/embedded/libscanreco.so ui_scanrecotemplate.h ui_tek_kirma.h ui_cift_kirma.h ui_startup.h ui_footactive.h $(OBJECTS)  
+$(TARGET): $(HOME)/Scanreco_SDK/library/embedded/libscanreco.so ui_scanrecotemplate.h ui_tek_kirma.h ui_cift_kirma.h ui_footactive.h ui_goruntu.h $(OBJECTS)  
 	$(LINK) $(LFLAGS) -o $(TARGET) $(OBJECTS) $(OBJCOMP) $(LIBS)
 
 Makefile: ../062_001_026_0_2.pro ../../../Scanreco_SDK/qt/mkspecs/features/spec_pre.prf \
@@ -305,9 +305,9 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents ../fonts.qrc ../images.qrc $(DISTDIR)/
-	$(COPY_FILE) --parents ../scanrecotemplate.h ../scanrecoviewmaster.h ../tek_kirma.h ../cift_kirma.h ../view_camera.h ../startup.h ../footactive.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../main.cpp ../scanrecotemplate.cpp ../configuration.cpp ../scanrecoviewmaster.cpp ../tek_kirma.cpp ../cift_kirma.cpp ../startup.cpp ../footactive.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../scanrecotemplate.ui ../tek_kirma.ui ../cift_kirma.ui ../startup.ui ../footactive.ui $(DISTDIR)/
+	$(COPY_FILE) --parents ../scanrecotemplate.h ../scanrecoviewmaster.h ../tek_kirma.h ../cift_kirma.h ../footactive.h ../goruntu.h ../view_camera.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../main.cpp ../scanrecotemplate.cpp ../configuration.cpp ../scanrecoviewmaster.cpp ../tek_kirma.cpp ../cift_kirma.cpp ../footactive.cpp ../goruntu.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../scanrecotemplate.ui ../tek_kirma.ui ../cift_kirma.ui ../footactive.ui ../goruntu.ui $(DISTDIR)/
 
 
 clean:compiler_clean 
@@ -343,21 +343,23 @@ qrc_fonts.cpp: ../fonts.qrc \
 	/home/sdev/Scanreco_SDK/qt/bin/rcc -name fonts ../fonts.qrc -o qrc_fonts.cpp
 
 qrc_images.cpp: ../images.qrc \
-		../Images/background.png \
 		../Images/Background_light_gri.png \
+		../Images/MPC_cift_kirma_390x170.png \
 		../Images/gri_sag.png \
 		../Images/kirmizi_yukari.png \
 		../Images/yay_sag.png \
-		../Images/Uzmanlar_tekKirma_yesil.png \
-		../Images/Uzmanlar_CiftKirma_yesill.png \
+		../Images/ayakgrubu_aktif.png \
 		../Images/OtoDenge_Yesil.png \
 		../Images/Kule_Kirmizi.png \
 		../Images/Ayak_Yesil.png \
 		../Images/Bypass_Kirmizi.png \
 		../Images/carpili_sol.png \
+		../Images/MPC_sari_tek_kirma_320x160.png \
 		../Images/OtomatikDenge_Kirmizi.png \
 		../Images/Bypass_Yesil.png \
 		../Images/gri_yukari.png \
+		../Images/cift_kirma_340x170.png \
+		../Images/Sol_Ayak_Secili_Kirmizi.png \
 		../Images/yay_gri_sol.png \
 		../Images/yesil_sol.png \
 		../Images/OtomatikDenge_Yesil.png \
@@ -365,7 +367,7 @@ qrc_images.cpp: ../images.qrc \
 		../Images/Message.png \
 		../Images/Communication_error.png \
 		../Images/yesil_yukari.png \
-		../Images/ayak_grubu_aktif.jpg \
+		../Images/MPC_LOGO_90x40.png \
 		../Images/cift_kirma.png \
 		../Images/AyakKule_Yesil.png \
 		../Images/carpili_sag.png \
@@ -375,47 +377,46 @@ qrc_images.cpp: ../images.qrc \
 		../Images/yesil_sag.png \
 		../Images/OtoDenge_Kirmizi.png \
 		../Images/AyakKule_Kirmizi.png \
+		../Images/video_camera.png \
 		../Images/Background_gri.png \
-		../Images/Tek_Kirma460x225.png \
-		../Images/Uzmanlar_Logo_60x20.png \
-		../Images/tek_kirma_sari.png \
 		../Images/yay_kirmizi_sag.png \
 		../Images/carpili_yukari.png \
-		../Images/logo_apex.png \
+		../Images/MPC_lambo_cift_kirma_390x170.png \
 		../Images/Bypass_aktif_50x50.png \
-		../Images/Uzmanlar_Logo_75x25.png \
+		../Images/MPC_sari_cift_kirma_390x170.png \
+		../Images/MPC_lambo_tek_kirma_320x160.png \
 		../Images/telecamera.png \
 		../Images/Horn_aktif_50x50.png \
-		../Images/cift_kirma_sari.png \
 		../Images/Stop_Active_50x50.png \
+		../Images/MPC_tek_kirma_320x160.png \
 		../Images/Start_active_50x50.png \
 		../Images/tek_kirma.png \
 		../Images/yay_yesil_sol.png \
 		../Images/Start_50x50.png \
+		../Images/cift_kirma_390x170.png \
 		../Images/kirmizi_asagi.png \
 		../Images/kirmizi_sol.png \
 		../Images/OtomatikDenge_Siyah.png \
+		../Images/DEVSAN_logo_90x40.png \
 		../Images/gri_asagi.png \
 		../Images/yesil_asagi.png \
 		../Images/gri_sol.png \
-		../Images/Cift_Kirma425x275.png \
 		../Images/Background_Blue.png \
+		../Images/tek_kirma_320x160.png \
 		../Images/kirmizi_sag.png \
-		../Images/Uzmanlar_Logo_Beyaz_60x20.png \
-		../Images/BlackBlue_Gradient_480x272.png \
 		../Images/Stop_50x50.png \
+		../Images/Background_480x272.png \
 		../Images/yay_yesil_sag.png \
-		../Images/Uzmanlar_Logo_225x75.png \
+		../Images/Sag_Ayak_Secili_Kirmizi.png \
 		../Images/carpili_asagi.png \
 		../Images/Horn_Pasif_50x50.png \
 		../Images/yay_sol.png \
-		../Images/Kule_Yesil.png \
-		../Images/Uzmanlar_Logo_120x40.png
+		../Images/Kule_Yesil.png
 	/home/sdev/Scanreco_SDK/qt/bin/rcc -name images ../images.qrc -o qrc_images.cpp
 
-compiler_moc_header_make_all: moc_scanrecotemplate.cpp moc_tek_kirma.cpp moc_cift_kirma.cpp moc_startup.cpp moc_footactive.cpp
+compiler_moc_header_make_all: moc_scanrecotemplate.cpp moc_tek_kirma.cpp moc_cift_kirma.cpp moc_footactive.cpp moc_goruntu.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_scanrecotemplate.cpp moc_tek_kirma.cpp moc_cift_kirma.cpp moc_startup.cpp moc_footactive.cpp
+	-$(DEL_FILE) moc_scanrecotemplate.cpp moc_tek_kirma.cpp moc_cift_kirma.cpp moc_footactive.cpp moc_goruntu.cpp
 moc_scanrecotemplate.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
 		../../../Scanreco_SDK/qt/include/QtWidgets/QWidget \
 		../../../Scanreco_SDK/qt/include/QtWidgets/qwidget.h \
@@ -656,6 +657,8 @@ moc_tek_kirma.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
 		../../../Scanreco_SDK/library/headers/leds.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
 		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
 		../tek_kirma.h
 	/home/sdev/Scanreco_SDK/qt/bin/moc $(DEFINES) -I/home/sdev/Scanreco_SDK/qt/mkspecs/linux-ptx-g++ -I/home/sdev/Projects/062_001_026_0_2 -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library/headers' -I/home/sdev/Projects/062_001_026_0_2/DEPENDPATH -I/home/sdev/Projects/062_001_026_0_2/+= -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library' -I/home/sdev/Scanreco_SDK/qt/include -I/home/sdev/Scanreco_SDK/qt/include/QtWidgets -I/home/sdev/Scanreco_SDK/qt/include/QtGui -I/home/sdev/Scanreco_SDK/qt/include/QtCore -I. -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/include -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/usr/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2 -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/arm-scanreco-linux-gnueabihf -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/backward -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include-fixed -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/sysroot/usr/include ../tek_kirma.h -o moc_tek_kirma.cpp
 
@@ -776,128 +779,10 @@ moc_cift_kirma.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
 		../../../Scanreco_SDK/library/headers/leds.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
 		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
 		../cift_kirma.h
 	/home/sdev/Scanreco_SDK/qt/bin/moc $(DEFINES) -I/home/sdev/Scanreco_SDK/qt/mkspecs/linux-ptx-g++ -I/home/sdev/Projects/062_001_026_0_2 -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library/headers' -I/home/sdev/Projects/062_001_026_0_2/DEPENDPATH -I/home/sdev/Projects/062_001_026_0_2/+= -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library' -I/home/sdev/Scanreco_SDK/qt/include -I/home/sdev/Scanreco_SDK/qt/include/QtWidgets -I/home/sdev/Scanreco_SDK/qt/include/QtGui -I/home/sdev/Scanreco_SDK/qt/include/QtCore -I. -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/include -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/usr/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2 -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/arm-scanreco-linux-gnueabihf -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/backward -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include-fixed -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/sysroot/usr/include ../cift_kirma.h -o moc_cift_kirma.cpp
-
-moc_startup.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
-		../../../Scanreco_SDK/qt/include/QtWidgets/QWidget \
-		../../../Scanreco_SDK/qt/include/QtWidgets/qwidget.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qglobal.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qconfig.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qfeatures.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsystemdetection.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qprocessordetection.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcompilerdetection.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qtypeinfo.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qtypetraits.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsysinfo.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qlogging.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qflags.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbasicatomic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_bootstrap.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qgenericatomic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_msvc.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv7.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv6.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv5.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_ia64.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_mips.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_x86.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_cxx11.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_gcc.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_unix.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qglobalstatic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmutex.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qnumeric.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qnamespace.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs_impl.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs_win.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobject.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstring.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qchar.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbytearray.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qrefcount.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qarraydata.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstringbuilder.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qlist.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qalgorithms.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qiterator.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbytearraylist.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcoreevent.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qscopedpointer.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmetatype.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qvarlengtharray.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcontainerfwd.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qisenum.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobject_impl.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmargins.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpaintdevice.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qrect.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsize.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qpoint.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpalette.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qcolor.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qrgb.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstringlist.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qdatastream.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qiodevice.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qpair.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qregexp.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstringmatcher.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qbrush.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qvector.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qmatrix.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpolygon.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qregion.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qline.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qtransform.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpainterpath.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qimage.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpixelformat.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpixmap.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qshareddata.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qhash.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer_impl.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qfont.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qfontmetrics.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qfontinfo.h \
-		../../../Scanreco_SDK/qt/include/QtWidgets/qsizepolicy.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qcursor.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qkeysequence.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qevent.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qvariant.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmap.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qdebug.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qtextstream.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qlocale.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qset.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcontiguouscache.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qurl.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qurlquery.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qfile.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qfiledevice.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qvector2d.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qtouchdevice.h \
-		../../../Scanreco_SDK/library/headers/types.h \
-		../../../Scanreco_SDK/library/headers/pcumessage.h \
-		../../../Scanreco_SDK/library/headers/spicontroller.h \
-		../../../Scanreco_SDK/library/headers/hardwarethread.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QThread \
-		../../../Scanreco_SDK/qt/include/QtCore/qthread.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QString \
-		../../../Scanreco_SDK/qt/include/QtCore/QSocketNotifier \
-		../../../Scanreco_SDK/qt/include/QtCore/qsocketnotifier.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QFile \
-		../../../Scanreco_SDK/library/headers/buttonmanager.h \
-		../../../Scanreco_SDK/library/headers/leds.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
-		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
-		../startup.h
-	/home/sdev/Scanreco_SDK/qt/bin/moc $(DEFINES) -I/home/sdev/Scanreco_SDK/qt/mkspecs/linux-ptx-g++ -I/home/sdev/Projects/062_001_026_0_2 -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library/headers' -I/home/sdev/Projects/062_001_026_0_2/DEPENDPATH -I/home/sdev/Projects/062_001_026_0_2/+= -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library' -I/home/sdev/Scanreco_SDK/qt/include -I/home/sdev/Scanreco_SDK/qt/include/QtWidgets -I/home/sdev/Scanreco_SDK/qt/include/QtGui -I/home/sdev/Scanreco_SDK/qt/include/QtCore -I. -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/include -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/usr/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2 -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/arm-scanreco-linux-gnueabihf -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/backward -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include-fixed -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/sysroot/usr/include ../startup.h -o moc_startup.cpp
 
 moc_footactive.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
 		../../../Scanreco_SDK/qt/include/QtWidgets/QWidget \
@@ -1019,11 +904,133 @@ moc_footactive.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
 		../footactive.h
 	/home/sdev/Scanreco_SDK/qt/bin/moc $(DEFINES) -I/home/sdev/Scanreco_SDK/qt/mkspecs/linux-ptx-g++ -I/home/sdev/Projects/062_001_026_0_2 -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library/headers' -I/home/sdev/Projects/062_001_026_0_2/DEPENDPATH -I/home/sdev/Projects/062_001_026_0_2/+= -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library' -I/home/sdev/Scanreco_SDK/qt/include -I/home/sdev/Scanreco_SDK/qt/include/QtWidgets -I/home/sdev/Scanreco_SDK/qt/include/QtGui -I/home/sdev/Scanreco_SDK/qt/include/QtCore -I. -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/include -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/usr/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2 -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/arm-scanreco-linux-gnueabihf -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/backward -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include-fixed -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/sysroot/usr/include ../footactive.h -o moc_footactive.cpp
 
+moc_goruntu.cpp: $(HOME)/Scanreco_SDK/library/headers/view.h \
+		../../../Scanreco_SDK/qt/include/QtWidgets/QWidget \
+		../../../Scanreco_SDK/qt/include/QtWidgets/qwidget.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qglobal.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qconfig.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qfeatures.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsystemdetection.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qprocessordetection.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcompilerdetection.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qtypeinfo.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qtypetraits.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsysinfo.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qlogging.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qflags.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbasicatomic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_bootstrap.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qgenericatomic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_msvc.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv7.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv6.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv5.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_ia64.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_mips.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_x86.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_cxx11.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_gcc.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_unix.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qglobalstatic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmutex.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qnumeric.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qnamespace.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs_impl.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs_win.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobject.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstring.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qchar.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbytearray.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qrefcount.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qarraydata.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstringbuilder.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qlist.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qalgorithms.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qiterator.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbytearraylist.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcoreevent.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qscopedpointer.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmetatype.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qvarlengtharray.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcontainerfwd.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qisenum.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobject_impl.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmargins.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpaintdevice.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qrect.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsize.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qpoint.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpalette.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qcolor.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qrgb.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstringlist.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qdatastream.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qiodevice.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qpair.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qregexp.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstringmatcher.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qbrush.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qvector.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qmatrix.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpolygon.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qregion.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qline.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qtransform.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpainterpath.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qimage.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpixelformat.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpixmap.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qshareddata.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qhash.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer_impl.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qfont.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qfontmetrics.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qfontinfo.h \
+		../../../Scanreco_SDK/qt/include/QtWidgets/qsizepolicy.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qcursor.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qkeysequence.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qevent.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qvariant.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmap.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qdebug.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qtextstream.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qlocale.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qset.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcontiguouscache.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qurl.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qurlquery.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qfile.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qfiledevice.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qvector2d.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qtouchdevice.h \
+		../../../Scanreco_SDK/library/headers/types.h \
+		../../../Scanreco_SDK/library/headers/pcumessage.h \
+		../../../Scanreco_SDK/library/headers/spicontroller.h \
+		../../../Scanreco_SDK/library/headers/hardwarethread.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QThread \
+		../../../Scanreco_SDK/qt/include/QtCore/qthread.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QString \
+		../../../Scanreco_SDK/qt/include/QtCore/QSocketNotifier \
+		../../../Scanreco_SDK/qt/include/QtCore/qsocketnotifier.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QFile \
+		../../../Scanreco_SDK/library/headers/buttonmanager.h \
+		../../../Scanreco_SDK/library/headers/leds.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
+		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
+		../goruntu.h
+	/home/sdev/Scanreco_SDK/qt/bin/moc $(DEFINES) -I/home/sdev/Scanreco_SDK/qt/mkspecs/linux-ptx-g++ -I/home/sdev/Projects/062_001_026_0_2 -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library/headers' -I/home/sdev/Projects/062_001_026_0_2/DEPENDPATH -I/home/sdev/Projects/062_001_026_0_2/+= -I'/home/sdev/Projects/062_001_026_0_2/$(HOME)/Scanreco_SDK/library' -I/home/sdev/Scanreco_SDK/qt/include -I/home/sdev/Scanreco_SDK/qt/include/QtWidgets -I/home/sdev/Scanreco_SDK/qt/include/QtGui -I/home/sdev/Scanreco_SDK/qt/include/QtCore -I. -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/include -I/home/daniel/colourscreen/ptxdist/lib/ptxdist-2014.10.0-00018-g334ebf98fa09/platform-chameleon/sysroot-target/usr/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2 -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/arm-scanreco-linux-gnueabihf -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include/c++/4.9.2/backward -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/lib/gcc/arm-scanreco-linux-gnueabihf/4.9.2/include-fixed -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/include -I/home/daniel/colourscreen/toolchains/arm-scanreco-linux-gnueabihf/arm-scanreco-linux-gnueabihf/sysroot/usr/include ../goruntu.h -o moc_goruntu.cpp
+
 compiler_moc_source_make_all:
 compiler_moc_source_clean:
-compiler_uic_make_all: ui_scanrecotemplate.h ui_tek_kirma.h ui_cift_kirma.h ui_startup.h ui_footactive.h
+compiler_uic_make_all: ui_scanrecotemplate.h ui_tek_kirma.h ui_cift_kirma.h ui_footactive.h ui_goruntu.h
 compiler_uic_clean:
-	-$(DEL_FILE) ui_scanrecotemplate.h ui_tek_kirma.h ui_cift_kirma.h ui_startup.h ui_footactive.h
+	-$(DEL_FILE) ui_scanrecotemplate.h ui_tek_kirma.h ui_cift_kirma.h ui_footactive.h ui_goruntu.h
 ui_scanrecotemplate.h: ../scanrecotemplate.ui
 	/home/sdev/Scanreco_SDK/qt/bin/uic ../scanrecotemplate.ui -o ui_scanrecotemplate.h
 
@@ -1033,11 +1040,11 @@ ui_tek_kirma.h: ../tek_kirma.ui
 ui_cift_kirma.h: ../cift_kirma.ui
 	/home/sdev/Scanreco_SDK/qt/bin/uic ../cift_kirma.ui -o ui_cift_kirma.h
 
-ui_startup.h: ../startup.ui
-	/home/sdev/Scanreco_SDK/qt/bin/uic ../startup.ui -o ui_startup.h
-
 ui_footactive.h: ../footactive.ui
 	/home/sdev/Scanreco_SDK/qt/bin/uic ../footactive.ui -o ui_footactive.h
+
+ui_goruntu.h: ../goruntu.ui
+	/home/sdev/Scanreco_SDK/qt/bin/uic ../goruntu.ui -o ui_goruntu.h
 
 compiler_yacc_decl_make_all:
 compiler_yacc_decl_clean:
@@ -1439,8 +1446,11 @@ configuration.o: ../configuration.cpp ../scanrecotemplate.h \
 		../../../Scanreco_SDK/qt/include/QtCore/qtimer.h \
 		../../../Scanreco_SDK/qt/include/QtCore/qbasictimer.h \
 		../tek_kirma.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
 		../cift_kirma.h \
-		../startup.h \
+		../footactive.h \
+		../goruntu.h \
 		$(HOME)/Scanreco_SDK/library/headers/configuration.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QList \
 		../../../Scanreco_SDK/qt/include/QtCore/QDebug \
@@ -1450,8 +1460,7 @@ configuration.o: ../configuration.cpp ../scanrecotemplate.h \
 		../../../Scanreco_SDK/qt/include/QtGui/qfontdatabase.h \
 		../../../Scanreco_SDK/library/headers/viewmaster.h \
 		../../../Scanreco_SDK/library/headers/guithread.h \
-		../scanrecoviewmaster.h \
-		../footactive.h
+		../scanrecoviewmaster.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o configuration.o ../configuration.cpp
 
 scanrecoviewmaster.o: ../scanrecoviewmaster.cpp ../scanrecoviewmaster.h \
@@ -1660,6 +1669,8 @@ tek_kirma.o: ../tek_kirma.cpp ../tek_kirma.h \
 		../../../Scanreco_SDK/library/headers/leds.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
 		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
 		ui_tek_kirma.h \
 		../scanrecoviewmaster.h \
 		../../../Scanreco_SDK/library/headers/viewmaster.h \
@@ -1667,6 +1678,7 @@ tek_kirma.o: ../tek_kirma.cpp ../tek_kirma.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QTimer \
 		../../../Scanreco_SDK/qt/include/QtCore/qtimer.h \
 		../../../Scanreco_SDK/qt/include/QtCore/qbasictimer.h \
+		../goruntu.h \
 		../../../Scanreco_SDK/qt/include/QtGui \
 		../../../Scanreco_SDK/qt/include/QtCore/QDebug
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o tek_kirma.o ../tek_kirma.cpp
@@ -1789,6 +1801,8 @@ cift_kirma.o: ../cift_kirma.cpp ../cift_kirma.h \
 		../../../Scanreco_SDK/library/headers/leds.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
 		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
 		ui_cift_kirma.h \
 		../scanrecoviewmaster.h \
 		../../../Scanreco_SDK/library/headers/viewmaster.h \
@@ -1796,138 +1810,10 @@ cift_kirma.o: ../cift_kirma.cpp ../cift_kirma.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QTimer \
 		../../../Scanreco_SDK/qt/include/QtCore/qtimer.h \
 		../../../Scanreco_SDK/qt/include/QtCore/qbasictimer.h \
+		../goruntu.h \
 		../../../Scanreco_SDK/qt/include/QtGui \
 		../../../Scanreco_SDK/qt/include/QtCore/QDebug
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o cift_kirma.o ../cift_kirma.cpp
-
-startup.o: ../startup.cpp ../startup.h \
-		$(HOME)/Scanreco_SDK/library/headers/view.h \
-		../../../Scanreco_SDK/qt/include/QtWidgets/QWidget \
-		../../../Scanreco_SDK/qt/include/QtWidgets/qwidget.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qglobal.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qconfig.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qfeatures.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsystemdetection.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qprocessordetection.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcompilerdetection.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qtypeinfo.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qtypetraits.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsysinfo.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qlogging.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qflags.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbasicatomic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_bootstrap.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qgenericatomic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_msvc.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv7.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv6.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv5.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_ia64.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_mips.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_x86.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_cxx11.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_gcc.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qatomic_unix.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qglobalstatic.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmutex.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qnumeric.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qnamespace.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs_impl.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs_win.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobject.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstring.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qchar.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbytearray.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qrefcount.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qarraydata.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstringbuilder.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qlist.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qalgorithms.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qiterator.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbytearraylist.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcoreevent.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qscopedpointer.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmetatype.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qvarlengtharray.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcontainerfwd.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qisenum.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qobject_impl.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmargins.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpaintdevice.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qrect.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsize.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qpoint.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpalette.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qcolor.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qrgb.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstringlist.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qdatastream.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qiodevice.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qpair.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qregexp.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qstringmatcher.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qbrush.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qvector.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qmatrix.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpolygon.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qregion.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qline.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qtransform.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpainterpath.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qimage.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpixelformat.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qpixmap.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qshareddata.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qhash.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer_impl.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qfont.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qfontmetrics.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qfontinfo.h \
-		../../../Scanreco_SDK/qt/include/QtWidgets/qsizepolicy.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qcursor.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qkeysequence.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qevent.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qvariant.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qmap.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qdebug.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qtextstream.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qlocale.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qset.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qcontiguouscache.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qurl.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qurlquery.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qfile.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qfiledevice.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qvector2d.h \
-		../../../Scanreco_SDK/qt/include/QtGui/qtouchdevice.h \
-		../../../Scanreco_SDK/library/headers/types.h \
-		../../../Scanreco_SDK/library/headers/pcumessage.h \
-		../../../Scanreco_SDK/library/headers/spicontroller.h \
-		../../../Scanreco_SDK/library/headers/hardwarethread.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QThread \
-		../../../Scanreco_SDK/qt/include/QtCore/qthread.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QString \
-		../../../Scanreco_SDK/qt/include/QtCore/QSocketNotifier \
-		../../../Scanreco_SDK/qt/include/QtCore/qsocketnotifier.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QFile \
-		../../../Scanreco_SDK/library/headers/buttonmanager.h \
-		../../../Scanreco_SDK/library/headers/leds.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
-		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
-		ui_startup.h \
-		../scanrecoviewmaster.h \
-		../../../Scanreco_SDK/library/headers/viewmaster.h \
-		../../../Scanreco_SDK/library/headers/guithread.h \
-		../../../Scanreco_SDK/qt/include/QtCore/QTimer \
-		../../../Scanreco_SDK/qt/include/QtCore/qtimer.h \
-		../../../Scanreco_SDK/qt/include/QtCore/qbasictimer.h \
-		../../../Scanreco_SDK/qt/include/QtGui \
-		../../../Scanreco_SDK/qt/include/QtCore/QDebug
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o startup.o ../startup.cpp
 
 footactive.o: ../footactive.cpp ../footactive.h \
 		$(HOME)/Scanreco_SDK/library/headers/view.h \
@@ -2058,6 +1944,135 @@ footactive.o: ../footactive.cpp ../footactive.h \
 		../../../Scanreco_SDK/qt/include/QtCore/QDebug
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o footactive.o ../footactive.cpp
 
+goruntu.o: ../goruntu.cpp ../goruntu.h \
+		$(HOME)/Scanreco_SDK/library/headers/view.h \
+		../../../Scanreco_SDK/qt/include/QtWidgets/QWidget \
+		../../../Scanreco_SDK/qt/include/QtWidgets/qwidget.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qglobal.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qconfig.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qfeatures.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsystemdetection.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qprocessordetection.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcompilerdetection.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qtypeinfo.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qtypetraits.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsysinfo.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qlogging.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qflags.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbasicatomic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_bootstrap.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qgenericatomic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_msvc.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv7.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv6.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_armv5.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_ia64.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_mips.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_x86.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_cxx11.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_gcc.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qatomic_unix.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qglobalstatic.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmutex.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qnumeric.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qnamespace.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobjectdefs_impl.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qwindowdefs_win.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobject.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstring.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qchar.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbytearray.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qrefcount.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qarraydata.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstringbuilder.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qlist.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qalgorithms.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qiterator.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbytearraylist.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcoreevent.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qscopedpointer.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmetatype.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qvarlengtharray.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcontainerfwd.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qisenum.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qobject_impl.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmargins.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpaintdevice.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qrect.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsize.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qpoint.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpalette.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qcolor.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qrgb.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstringlist.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qdatastream.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qiodevice.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qpair.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qregexp.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qstringmatcher.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qbrush.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qvector.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qmatrix.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpolygon.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qregion.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qline.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qtransform.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpainterpath.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qimage.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpixelformat.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qpixmap.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qshareddata.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qhash.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qsharedpointer_impl.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qfont.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qfontmetrics.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qfontinfo.h \
+		../../../Scanreco_SDK/qt/include/QtWidgets/qsizepolicy.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qcursor.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qkeysequence.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qevent.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qvariant.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qmap.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qdebug.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qtextstream.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qlocale.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qset.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qcontiguouscache.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qurl.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qurlquery.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qfile.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qfiledevice.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qvector2d.h \
+		../../../Scanreco_SDK/qt/include/QtGui/qtouchdevice.h \
+		../../../Scanreco_SDK/library/headers/types.h \
+		../../../Scanreco_SDK/library/headers/pcumessage.h \
+		../../../Scanreco_SDK/library/headers/spicontroller.h \
+		../../../Scanreco_SDK/library/headers/hardwarethread.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QThread \
+		../../../Scanreco_SDK/qt/include/QtCore/qthread.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QString \
+		../../../Scanreco_SDK/qt/include/QtCore/QSocketNotifier \
+		../../../Scanreco_SDK/qt/include/QtCore/qsocketnotifier.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QFile \
+		../../../Scanreco_SDK/library/headers/buttonmanager.h \
+		../../../Scanreco_SDK/library/headers/leds.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QProcess \
+		../../../Scanreco_SDK/qt/include/QtCore/qprocess.h \
+		../view_camera.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qxmlstream.h \
+		ui_goruntu.h \
+		../scanrecoviewmaster.h \
+		../../../Scanreco_SDK/library/headers/viewmaster.h \
+		../../../Scanreco_SDK/library/headers/guithread.h \
+		../../../Scanreco_SDK/qt/include/QtCore/QTimer \
+		../../../Scanreco_SDK/qt/include/QtCore/qtimer.h \
+		../../../Scanreco_SDK/qt/include/QtCore/qbasictimer.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o goruntu.o ../goruntu.cpp
+
 qrc_fonts.o: qrc_fonts.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o qrc_fonts.o qrc_fonts.cpp
 
@@ -2073,11 +2088,11 @@ moc_tek_kirma.o: moc_tek_kirma.cpp
 moc_cift_kirma.o: moc_cift_kirma.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_cift_kirma.o moc_cift_kirma.cpp
 
-moc_startup.o: moc_startup.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_startup.o moc_startup.cpp
-
 moc_footactive.o: moc_footactive.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_footactive.o moc_footactive.cpp
+
+moc_goruntu.o: moc_goruntu.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_goruntu.o moc_goruntu.cpp
 
 ####### Install
 

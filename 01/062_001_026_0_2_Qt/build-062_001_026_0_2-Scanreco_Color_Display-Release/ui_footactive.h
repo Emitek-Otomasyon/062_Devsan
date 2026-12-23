@@ -32,7 +32,7 @@ public:
         label = new QLabel(FootActive);
         label->setObjectName(QStringLiteral("label"));
         label->setGeometry(QRect(0, 0, 480, 272));
-        label->setStyleSheet(QStringLiteral("image: url(:/Images/ayak_grubu_aktif.jpg);"));
+        label->setStyleSheet(QStringLiteral("image: url(:/Images/ayakgrubu_aktif.png);"));
 
         retranslateUi(FootActive);
 

@@ -33,10 +33,10 @@
   <widget class="QLabel" name="tek_kirma_image">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>70</y>
-     <width>410</width>
-     <height>150</height>
+     <x>60</x>
+     <y>75</y>
+     <width>320</width>
+     <height>160</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -52,8 +52,8 @@
   <widget class="QLabel" name="ArrowWinchUp_1">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>175</y>
+     <x>390</x>
+     <y>110</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -68,8 +68,8 @@
   <widget class="QLabel" name="ArrowWinchUp_0">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>175</y>
+     <x>390</x>
+     <y>110</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -84,8 +84,8 @@
   <widget class="QLabel" name="ArrowWinchUp_2">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>175</y>
+     <x>390</x>
+     <y>110</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -100,8 +100,8 @@
   <widget class="QLabel" name="ArrowWinchDown_1">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>210</y>
+     <x>390</x>
+     <y>150</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -116,8 +116,8 @@
   <widget class="QLabel" name="ArrowWinchDown_0">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>210</y>
+     <x>390</x>
+     <y>150</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -132,8 +132,8 @@
   <widget class="QLabel" name="ArrowWinchDown_2">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>210</y>
+     <x>390</x>
+     <y>150</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -148,8 +148,8 @@
   <widget class="QLabel" name="ArrowFirstBoomUp_1">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>170</y>
+     <x>285</x>
+     <y>175</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -164,8 +164,8 @@
   <widget class="QLabel" name="ArrowFirstBoomUp_0">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>170</y>
+     <x>285</x>
+     <y>175</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -180,8 +180,8 @@
   <widget class="QLabel" name="ArrowFirstBoomUp_2">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>170</y>
+     <x>285</x>
+     <y>175</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -196,8 +196,8 @@
   <widget class="QLabel" name="ArrowFirstBoomDown_1">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>210</y>
+     <x>285</x>
+     <y>215</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -212,8 +212,8 @@
   <widget class="QLabel" name="ArrowFirstBoomDown_0">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>210</y>
+     <x>285</x>
+     <y>215</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -228,8 +228,8 @@
   <widget class="QLabel" name="ArrowFirstBoomDown_2">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>210</y>
+     <x>285</x>
+     <y>215</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -241,11 +241,107 @@
     <pixmap resource="images.qrc">:/Images/kirmizi_asagi.png</pixmap>
    </property>
   </widget>
+  <widget class="QLabel" name="ArrowFirstTelescopeIn_1">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>180</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/gri_sol.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowFirstTelescopeIn_0">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>180</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/yesil_sol.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowFirstTelescopeIn_2">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>180</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/kirmizi_sol.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowFirstTelescopeOut_1">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>180</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/gri_sag.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowFirstTelescopeOut_0">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>180</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/yesil_sag.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowFirstTelescopeOut_2">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>180</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/kirmizi_sag.png</pixmap>
+   </property>
+  </widget>
   <widget class="QLabel" name="ArrowMainBoomUp_1">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>115</y>
+     <x>30</x>
+     <y>130</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -260,8 +356,8 @@
   <widget class="QLabel" name="ArrowMainBoomUp_0">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>115</y>
+     <x>30</x>
+     <y>130</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -276,8 +372,8 @@
   <widget class="QLabel" name="ArrowMainBoomUp_2">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>115</y>
+     <x>30</x>
+     <y>130</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -292,8 +388,8 @@
   <widget class="QLabel" name="ArrowMainBoomDown_1">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>150</y>
+     <x>30</x>
+     <y>170</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -308,8 +404,8 @@
   <widget class="QLabel" name="ArrowMainBoomDown_0">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>150</y>
+     <x>30</x>
+     <y>170</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -324,8 +420,8 @@
   <widget class="QLabel" name="ArrowMainBoomDown_2">
    <property name="geometry">
     <rect>
-     <x>10</x>
-     <y>150</y>
+     <x>30</x>
+     <y>170</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -341,7 +437,7 @@
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>197</y>
+     <y>198</y>
      <width>60</width>
      <height>60</height>
     </rect>
@@ -357,7 +453,7 @@
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>197</y>
+     <y>198</y>
      <width>60</width>
      <height>60</height>
     </rect>
@@ -373,7 +469,7 @@
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>197</y>
+     <y>198</y>
      <width>60</width>
      <height>60</height>
     </rect>
@@ -389,7 +485,7 @@
    <property name="geometry">
     <rect>
      <x>160</x>
-     <y>195</y>
+     <y>197</y>
      <width>60</width>
      <height>60</height>
     </rect>
@@ -405,7 +501,7 @@
    <property name="geometry">
     <rect>
      <x>160</x>
-     <y>195</y>
+     <y>197</y>
      <width>60</width>
      <height>60</height>
     </rect>
@@ -421,7 +517,7 @@
    <property name="geometry">
     <rect>
      <x>160</x>
-     <y>195</y>
+     <y>197</y>
      <width>60</width>
      <height>60</height>
     </rect>
@@ -436,7 +532,7 @@
   <widget class="QProgressBar" name="P1BarGraph">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>90</x>
      <y>10</y>
      <width>150</width>
      <height>30</height>
@@ -465,7 +561,7 @@ border-radius: 5px;
   <widget class="QProgressBar" name="P2BarGraph">
    <property name="geometry">
     <rect>
-     <x>240</x>
+     <x>275</x>
      <y>10</y>
      <width>150</width>
      <height>30</height>
@@ -497,16 +593,16 @@ border-radius: 5px;
   <widget class="QLabel" name="Acikirma1">
    <property name="geometry">
     <rect>
-     <x>240</x>
+     <x>275</x>
      <y>42</y>
-     <width>111</width>
+     <width>91</width>
      <height>21</height>
     </rect>
    </property>
    <property name="font">
     <font>
      <family>Ubuntu Mono</family>
-     <pointsize>13</pointsize>
+     <pointsize>11</pointsize>
      <weight>75</weight>
      <bold>true</bold>
     </font>
@@ -518,8 +614,8 @@ border-radius: 5px;
   <widget class="QLabel" name="Acikirma1_deger">
    <property name="geometry">
     <rect>
-     <x>355</x>
-     <y>44</y>
+     <x>390</x>
+     <y>42</y>
      <width>61</width>
      <height>21</height>
     </rect>
@@ -527,45 +623,13 @@ border-radius: 5px;
    <property name="font">
     <font>
      <family>Ubuntu Mono</family>
-     <pointsize>13</pointsize>
+     <pointsize>11</pointsize>
      <weight>75</weight>
      <bold>true</bold>
     </font>
    </property>
    <property name="text">
     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#000000;&quot;&gt;0.0°&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="Bypass_1">
-   <property name="geometry">
-    <rect>
-     <x>412</x>
-     <y>204</y>
-     <width>68</width>
-     <height>68</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background-image: url(:/Images/Bypass_Yesil.png);</string>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-  </widget>
-  <widget class="QLabel" name="Bypass_0">
-   <property name="geometry">
-    <rect>
-     <x>412</x>
-     <y>204</y>
-     <width>68</width>
-     <height>68</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background-image: url(:/Images/Bypass_Kirmizi.png);</string>
-   </property>
-   <property name="text">
-    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="P2Bar">
@@ -679,155 +743,101 @@ border-radius: 5px;
     <set>Qt::AlignCenter</set>
    </property>
   </widget>
-  <widget class="QLabel" name="ArrowFirstTelescopeOut_2">
+  <widget class="QLabel" name="l_SSID">
    <property name="geometry">
     <rect>
-     <x>325</x>
-     <y>170</y>
-     <width>30</width>
-     <height>30</height>
+     <x>240</x>
+     <y>67</y>
+     <width>161</width>
+     <height>20</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>DejaVu Sans Mono</family>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
    </property>
    <property name="text">
     <string/>
    </property>
-   <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/kirmizi_sag.png</pixmap>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
    </property>
   </widget>
-  <widget class="QLabel" name="ArrowFirstTelescopeOut_1">
+  <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>325</x>
-     <y>170</y>
-     <width>30</width>
-     <height>30</height>
+     <x>10</x>
+     <y>80</y>
+     <width>90</width>
+     <height>40</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-image: url(:/Images/DEVSAN_logo_90x40.png);</string>
    </property>
    <property name="text">
     <string/>
-   </property>
-   <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/gri_sag.png</pixmap>
    </property>
   </widget>
-  <widget class="QLabel" name="ArrowFirstTelescopeOut_0">
+  <widget class="QLabel" name="Bypass_1">
    <property name="geometry">
     <rect>
-     <x>325</x>
-     <y>170</y>
-     <width>30</width>
-     <height>30</height>
+     <x>412</x>
+     <y>204</y>
+     <width>68</width>
+     <height>68</height>
     </rect>
    </property>
    <property name="text">
     <string/>
    </property>
    <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/yesil_sag.png</pixmap>
+    <pixmap resource="images.qrc">:/Images/Bypass_Yesil.png</pixmap>
    </property>
   </widget>
-  <widget class="QLabel" name="ArrowFirstTelescopeIn_0">
+  <widget class="QLabel" name="Bypass_0">
    <property name="geometry">
     <rect>
-     <x>255</x>
-     <y>170</y>
-     <width>30</width>
-     <height>30</height>
+     <x>412</x>
+     <y>204</y>
+     <width>68</width>
+     <height>68</height>
     </rect>
    </property>
    <property name="text">
     <string/>
    </property>
    <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/yesil_sol.png</pixmap>
+    <pixmap resource="images.qrc">:/Images/Bypass_Kirmizi.png</pixmap>
    </property>
   </widget>
-  <widget class="QLabel" name="ArrowFirstTelescopeIn_1">
+  <widget class="QLabel" name="label_2">
    <property name="geometry">
     <rect>
-     <x>255</x>
-     <y>170</y>
-     <width>30</width>
-     <height>30</height>
+     <x>3</x>
+     <y>0</y>
+     <width>61</width>
+     <height>61</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
    </property>
    <property name="text">
     <string/>
    </property>
    <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/gri_sol.png</pixmap>
-   </property>
-  </widget>
-  <widget class="QLabel" name="ArrowFirstTelescopeIn_2">
-   <property name="geometry">
-    <rect>
-     <x>255</x>
-     <y>170</y>
-     <width>30</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-   <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/kirmizi_sol.png</pixmap>
-   </property>
-  </widget>
-  <widget class="QLabel" name="ArrowSecondTelescopeOut_1">
-   <property name="geometry">
-    <rect>
-     <x>325</x>
-     <y>210</y>
-     <width>30</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-   <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/gri_sag.png</pixmap>
-   </property>
-  </widget>
-  <widget class="QLabel" name="ArrowSecondTelescopeOut_2">
-   <property name="geometry">
-    <rect>
-     <x>325</x>
-     <y>210</y>
-     <width>30</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-   <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/kirmizi_sag.png</pixmap>
-   </property>
-  </widget>
-  <widget class="QLabel" name="ArrowSecondTelescopeOut_0">
-   <property name="geometry">
-    <rect>
-     <x>325</x>
-     <y>210</y>
-     <width>30</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-   <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/yesil_sag.png</pixmap>
+    <pixmap resource="images.qrc">:/Images/video_camera.png</pixmap>
    </property>
   </widget>
   <widget class="QLabel" name="ArrowSecondTelescopeIn_1">
    <property name="geometry">
     <rect>
-     <x>255</x>
-     <y>210</y>
+     <x>250</x>
+     <y>215</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -839,11 +849,43 @@ border-radius: 5px;
     <pixmap resource="images.qrc">:/Images/gri_sol.png</pixmap>
    </property>
   </widget>
+  <widget class="QLabel" name="ArrowSecondTelescopeOut_2">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>215</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/kirmizi_sag.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowSecondTelescopeIn_2">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>215</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/kirmizi_sol.png</pixmap>
+   </property>
+  </widget>
   <widget class="QLabel" name="ArrowSecondTelescopeIn_0">
    <property name="geometry">
     <rect>
-     <x>255</x>
-     <y>210</y>
+     <x>250</x>
+     <y>215</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -855,11 +897,11 @@ border-radius: 5px;
     <pixmap resource="images.qrc">:/Images/yesil_sol.png</pixmap>
    </property>
   </widget>
-  <widget class="QLabel" name="ArrowSecondTelescopeIn_2">
+  <widget class="QLabel" name="ArrowSecondTelescopeOut_0">
    <property name="geometry">
     <rect>
-     <x>255</x>
-     <y>210</y>
+     <x>320</x>
+     <y>215</y>
      <width>30</width>
      <height>30</height>
     </rect>
@@ -868,7 +910,23 @@ border-radius: 5px;
     <string/>
    </property>
    <property name="pixmap">
-    <pixmap resource="images.qrc">:/Images/kirmizi_sol.png</pixmap>
+    <pixmap resource="images.qrc">:/Images/yesil_sag.png</pixmap>
+   </property>
+  </widget>
+  <widget class="QLabel" name="ArrowSecondTelescopeOut_1">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>215</y>
+     <width>30</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap resource="images.qrc">:/Images/gri_sag.png</pixmap>
    </property>
   </widget>
   <zorder>Background</zorder>
@@ -885,6 +943,12 @@ border-radius: 5px;
   <zorder>ArrowFirstBoomDown_1</zorder>
   <zorder>ArrowFirstBoomDown_0</zorder>
   <zorder>ArrowFirstBoomDown_2</zorder>
+  <zorder>ArrowFirstTelescopeIn_1</zorder>
+  <zorder>ArrowFirstTelescopeIn_0</zorder>
+  <zorder>ArrowFirstTelescopeIn_2</zorder>
+  <zorder>ArrowFirstTelescopeOut_1</zorder>
+  <zorder>ArrowFirstTelescopeOut_0</zorder>
+  <zorder>ArrowFirstTelescopeOut_2</zorder>
   <zorder>ArrowMainBoomUp_1</zorder>
   <zorder>ArrowMainBoomUp_0</zorder>
   <zorder>ArrowMainBoomUp_2</zorder>
@@ -901,25 +965,22 @@ border-radius: 5px;
   <zorder>P2BarGraph</zorder>
   <zorder>Acikirma1</zorder>
   <zorder>Acikirma1_deger</zorder>
-  <zorder>Bypass_1</zorder>
-  <zorder>Bypass_0</zorder>
   <zorder>P2Bar</zorder>
   <zorder>P2BarDeger</zorder>
   <zorder>P1BarDeger</zorder>
   <zorder>P1Bar</zorder>
   <zorder>mesaj</zorder>
-  <zorder>ArrowFirstTelescopeOut_0</zorder>
-  <zorder>ArrowFirstTelescopeOut_1</zorder>
-  <zorder>ArrowFirstTelescopeOut_2</zorder>
-  <zorder>ArrowFirstTelescopeIn_0</zorder>
-  <zorder>ArrowFirstTelescopeIn_1</zorder>
-  <zorder>ArrowFirstTelescopeIn_2</zorder>
-  <zorder>ArrowSecondTelescopeOut_1</zorder>
-  <zorder>ArrowSecondTelescopeOut_0</zorder>
-  <zorder>ArrowSecondTelescopeOut_2</zorder>
+  <zorder>l_SSID</zorder>
+  <zorder>label</zorder>
+  <zorder>Bypass_1</zorder>
+  <zorder>Bypass_0</zorder>
+  <zorder>label_2</zorder>
   <zorder>ArrowSecondTelescopeIn_1</zorder>
   <zorder>ArrowSecondTelescopeIn_0</zorder>
+  <zorder>ArrowSecondTelescopeOut_1</zorder>
   <zorder>ArrowSecondTelescopeIn_2</zorder>
+  <zorder>ArrowSecondTelescopeOut_0</zorder>
+  <zorder>ArrowSecondTelescopeOut_2</zorder>
  </widget>
  <resources>
   <include location="images.qrc"/>

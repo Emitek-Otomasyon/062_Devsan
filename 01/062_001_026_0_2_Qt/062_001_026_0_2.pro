@@ -19,22 +19,22 @@ SOURCES += main.cpp\
         scanrecoviewmaster.cpp \
         tek_kirma.cpp \
         cift_kirma.cpp \
-        startup.cpp \
-    footactive.cpp
+    footactive.cpp \
+    goruntu.cpp
 
 HEADERS  += scanrecotemplate.h \
             scanrecoviewmaster.h \
             tek_kirma.h \
             cift_kirma.h \
-            view_camera.h \
-            startup.h \
-    footactive.h
+    footactive.h \
+    goruntu.h \
+    view_camera.h
 
 FORMS    += scanrecotemplate.ui \
             tek_kirma.ui \
             cift_kirma.ui \
-            startup.ui \
-    footactive.ui
+    footactive.ui \
+    goruntu.ui
 
 
 #LIBS += -lpoppler-qt5 -lQt5Xml

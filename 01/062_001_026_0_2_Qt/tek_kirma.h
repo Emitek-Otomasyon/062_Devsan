@@ -1,10 +1,12 @@
 #ifndef TEK_KIRMA_H
 #define TEK_KIRMA_H
 
+
+
 #include <view.h>
 #include <QProcess>
 #include <qprocess.h>
-
+#include "view_camera.h"
 
 
 namespace Ui {
@@ -27,6 +29,7 @@ private:
 
 private:
     QProcess wifiProcess;
+    View_Camera vc;
 
     /*************************************************************
      *

@@ -1,6 +1,7 @@
 #include "tek_kirma.h"
 #include "ui_tek_kirma.h"
 #include "scanrecoviewmaster.h"
+#include "goruntu.h"
 #include <QtGui>
 #include <QDebug>
 
@@ -29,9 +30,13 @@ tek_kirma::~tek_kirma()
 
 void tek_kirma::initGraphics()
 {
+    wifiProcess.start("/home/GUI/start_Wi-Fi");
+    vc.ReadConfig(); // read settings.xml file
+
 #ifdef CUSTOM_PAINTING
     this->repaint();
 #endif
+
 }
 
 
@@ -42,71 +47,74 @@ bool tek_kirma::handleNewMessage(PcuMessage * const message)
     int progressValue0 = message->data[0];
     int progressValue1 = message->data[1];
 
-    QString alarm[] = {"ALARM 1 - ACİL STOP BASILI!",
-                       "ALARM 2 - Ana Bom Açı Sensörü Aralık Dışında!",
-                       "ALARM 3 - Ana Bom Açı Sensörü Haberleşme Hatası!",
-                       "ALARM 4 - 1.Kırma Bom Açı Sensörü Aralık Dışında!",
-                       "ALARM 5 - 2.Kırma Bom Açı Sensörü Aralık Dışında!",
-                       "ALARM 6 - 1.Kırma Bom Açı Sensörü Haberleşme Hatası",
-                       "ALARM 7 - 2.Kırma Bom Açı Sensörü Haberleşme Hatası",
-                       "ALARM 8 - Ana Bom Basınç Sensörü Değeri Aralık Dışında",
-                       "ALARM 9 - 1.Kırma Bom Basınç Sensörü Değeri Aralık Dışında",
-                       "ALARM 10 - 2.Kırma Bom Basınç Sensörü Değeri Aralık Dışında",
-                       "ALARM 11 -",
-                       "ALARM 12 -",
-                       "ALARM 13 -",
-                       "ALARM 14 -",
-                       "ALARM 15 -",
-                       "ALARM 16 -",
-                       "ALARM 17 -",
-                       "ALARM 18 -",
-                       "ALARM 19 -",
-                       "ALARM 20 -",
-                       "ALARM 21 -",
-                       "ALARM 22 -",
-                       "ALARM 23 -",
-                       "ALARM 24 -",
-                       "ALARM 25 -",
-                       "ALARM 26 -",
-                       "ALARM 27 -",
-                       "ALARM 28 -",
-                       "ALARM 29 -",
-                       "ALARM 30 -",
-                       "ALARM 31 -",
-                       "ALARM 32 -",
-                       "UYARI 1 - Bypass Aktif!",
-                       "UYARI 2 - Bypass Bekleme Süresi Aktif!",
-                       "UYARI 3 - P1 Basınç Limitte! - Ana Bom Limit Uyarısı!",
-                       "UYARI 4 - P2 Basınç Limitte! - 1.Kırma Bom Limit Uyarısı!",
-                       "UYARI 5 - P3 Basınç Limitte! - 2.Kırma Bom Limit Uyarısı!",
-                       "UYARI 6 - P1 Basınç Kesmede! - Ana Bom Kesme Uyarısı!",
-                       "UYARI 7 - P2 Basınç Kesmede! - 1.Kırma Bom Kesme Uyarısı!",
-                       "UYARI 8 - P3 Basınç Kesmede! - 2.Kırma Bom Kesme Uyarısı!",
-                       "UYARI 9 - Halat Sonda Uyarısı!",
-                       "UYARI 10 - Palanga Switch Uyarısı !",
-                       "UYARI 11 - Ayaklar Basılı Değil!",
-                       "UYARI 12 - Kabin Ekranı Haberleşme Hatası ! ",
-                       "UYARI 13 -",
-                       "UYARI 14 -",
-                       "UYARI 15 -",
-                       "UYARI 16 - Uzaktan Kumanda Haberleşme Hatası! ",
-                       "UYARI 17 -",
-                       "UYARI 18 -",
-                       "UYARI 19 -",
-                       "UYARI 20 -",
-                       "UYARI 21 -",
-                       "UYARI 22 -",
-                       "UYARI 23 -",
-                       "UYARI 24 -",
-                       "UYARI 25 -",
-                       "UYARI 26 -",
-                       "UYARI 27 -",
-                       "UYARI 28 -",
-                       "UYARI 29 -",
-                       "UYARI 30 -",
-                       "UYARI 31 -",
-                       "UYARI 32 -"
-                      };
+    QString alarm[] = {  "ALARM 1 - ACIL STOP BASILI!",                                  // 1
+                         "ALARM 2 - Ana Bom Aci Sensoru Aralik Disinda!",                // 2
+                         "Eeprom okuma hatasi !",                                        // 3
+                         "Eeprom yazma hatasi !",                                        // 4
+                         "Ana Bom Aci Sensoru Aralik Disinda !",                         // 5
+                         "ALARM 6 - 1.Kirma Bom Aci Sensoru Haberlesme Hatasi",          // 6
+                         "1. Kirma Aci Sensoru Aralik Disinda !",                        // 7
+                         "ALARM 8 - Ana Bom Basinc Sensoru Degeri Aralik Disinda",       // 8
+                         "2. Kirma Aci Sensoru Aralik Disinda !",                        // 9
+                         "ALARM 10 - 2.Kirma Bom Basinc Sensoru Degeri Aralik Disinda",  // 10
+                         "Ana Bom Basinc Sensoru Aralik Disinda !",                      // 11
+                         "1. Kirma Basinc Sensoru Aralik Disinda !",                     // 12
+                         "2. Kirma Basinc Sensoru Aralik Disinda !",                     // 13
+                         "Ekran Haberlesme Hatasi !",                                    // 14
+                         "",                                                             // 15
+                         "Baston Joystick Haberlesme Hatasi !",                          // 16
+                         "Uzaktan Kumanda Haberlesme Hatasi !",                          // 17
+                         "Ana Bom Aci Sensoru Haberlesme Hatasi !",                      // 18
+                         "1. Kirma Aci Sensoru Haberlesme Hatasi !",                     // 19
+                         "2. Kirma Aci Sensoru Haberlesme Hatasi !",                     // 20
+                         "",                                                             // 21
+                         "",                                                             // 22
+                         "",                                                             // 23
+                         "",                                                             // 24
+                         "",                                                             // 25
+                         "Sase Denge Sensoru Haberlesme Hatasi !",                       // 26
+                         "",                                                             // 27
+                         "",                                                             // 28
+                         "",                                                             // 29
+                         "Emitek ID Hatali!",                                            // 30
+                         "",                                                             // 31
+                         "",                                                             // 32
+                         "UYARI 1 - Bypass Aktif!",                                      // 33
+                         "UYARI 2 - Bypass Bekleme Suresi Aktif!",                       // 34
+                         "UYARI 3 - P1 Basinc Limitte! - Ana Bom Limit Uyarisi!",        // 35
+                         "UYARI 4 - P2 Basinc Limitte! - 1.Kirma Bom Limit Uyarisi!",    // 36
+                         "UYARI 5 - P3 Basinc Limitte! - 2.Kirma Bom Limit Uyarisi!",    // 37
+                         "UYARI 6 - P1 Basinc Kesmede! - Ana Bom Kesme Uyarisi!",        // 38
+                         "UYARI 7 - P2 Basinc Kesmede! - 1.Kirma Bom Kesme Uyarisi!",    // 39
+                         "UYARI 8 - P3 Basinc Kesmede! - 2.Kirma Bom Kesme Uyarisi!",    // 40
+                         "UYARI 9 - Halat Sonda Uyarisi!",                               // 41
+                         "UYARI 10 - Palanga Switch Uyarisi!",                           // 42
+                         "UYARI 11 - Ayaklar Basili Degil!",                             // 43
+                         "Sase Dengeden Degil !",                                        // 44
+                         "Kabin Acik Degil !",                                           // 45
+                         "Kabin Kapali Degil !",                                         // 46
+                         "",                                                             // 47
+                         "UYARI 16 - Uzaktan Kumanda Haberlesme Hatasi!",                // 48
+                         "",                                                             // 49
+                         "",                                                             // 50
+                         "",                                                             // 51
+                         "",                                                             // 52
+                         "",                                                             // 53
+                         "",                                                             // 54
+                         "",                                                             // 55
+                         "",                                                             // 56
+                         "",                                                             // 57
+                         "",                                                             // 58
+                         "",                                                             // 59
+                         "",                                                             // 60
+                         "",                                                             // 61
+                         "",                                                             // 62
+                         "",                                                             // 63
+                         ""                                                              // 64
+                        };
+
+
+
 
 
     if (message->messageType != CAN_DATA && message->identifier == PCU_DIGITAL) {
@@ -157,14 +165,15 @@ bool tek_kirma::handleNewMessage(PcuMessage * const message)
             else if((message->data[0] == 2)){ emit changeView(1); }
 
 
+
             //BASINÇ VERİLERİ
             ui->P1BarDeger->setText(QString::number((int)(message->data[1] + message->data[2]*256)) + " Bar");
             ui->P2BarDeger->setText(QString::number((int)(message->data[3] + message->data[4]*256)) + " Bar");
          }
         //AÇI VERİLERİ
         else if(message->identifier == 1){  //CAN ID 0x464
-           //ui->AciAnaBom_deger->setText(QString::number(convertSignedValue(message->data[0] , message->data[1]),'f',1) + "°");
-           ui->Acikirma1_deger->setText(QString::number(convertSignedValue(message->data[2] , message->data[3]),'f',1) + "°");
+            //ui->MainboomAciValue->setText(QString::number(convertSignedValue(message->data[0] , message->data[1]),'f',1) + "°");
+            ui->Acikirma1_deger->setText(QString::number(convertSignedValue(message->data[2] , message->data[3]),'f',1) + "°");
        }
         //BARGRAPH VERİLERİ
         else if(message->identifier == 2){//CAN ID 0x364
@@ -210,7 +219,7 @@ bool tek_kirma::handleNewMessage(PcuMessage * const message)
                 ui->ArrowRotationLeft_0->setVisible(true);
                 ui->ArrowRotationLeft_2->setVisible(false);
             }
-            else{//hareket var
+            else{
                 ui->ArrowRotationLeft_0->setVisible(false);
                 ui->ArrowRotationLeft_2->setVisible(false);
             }
@@ -382,16 +391,14 @@ bool tek_kirma::handleNewMessage(PcuMessage * const message)
 
             //BYPASS-------------------------------------------------------
             if(!(message->data[7]&BIT_2)){
-                ui->Bypass_0->setVisible(false);
-                ui->Bypass_1->setVisible(true);
-            }
-            else if ((message->data[7]&BIT_2)){
                 ui->Bypass_0->setVisible(true);
                 ui->Bypass_1->setVisible(false);
             }
+            else if ((message->data[7]&BIT_2)){
+                ui->Bypass_0->setVisible(false);
+                ui->Bypass_1->setVisible(true);
+            }
             //*************************************************************
-
-
 
 
         }
@@ -403,6 +410,9 @@ bool tek_kirma::handleNewButtonStatus(const ButtonStatus newButtonStatus) {
 
     unsigned char buttons = newButtonStatus.all;
     sendCanMessage(0x223, &buttons, 1);
+    if(newButtonStatus.button1){
+        emit changeView(3);
+    }
 
     return true;
 }

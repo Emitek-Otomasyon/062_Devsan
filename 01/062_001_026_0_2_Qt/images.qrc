@@ -1,11 +1,13 @@
 <RCC>
     <qresource prefix="/">
+        <file>Images/Background_480x272.png</file>
         <file>Images/Bypass_aktif_50x50.png</file>
         <file>Images/Bypass_pasif.png</file>
         <file>Images/carpili_asagi.png</file>
         <file>Images/carpili_sag.png</file>
         <file>Images/carpili_sol.png</file>
         <file>Images/carpili_yukari.png</file>
+        <file>Images/cift_kirma_340x170.png</file>
         <file>Images/kirmizi_asagi.png</file>
         <file>Images/kirmizi_sag.png</file>
         <file>Images/kirmizi_sol.png</file>
@@ -15,6 +17,7 @@
         <file>Images/Start_active_50x50.png</file>
         <file>Images/Stop_50x50.png</file>
         <file>Images/Stop_Active_50x50.png</file>
+        <file>Images/tek_kirma_320x160.png</file>
         <file>Images/yay_sag.png</file>
         <file>Images/yay_sol.png</file>
         <file>Images/yay_yesil_sag.png</file>
@@ -23,6 +26,7 @@
         <file>Images/yesil_sag.png</file>
         <file>Images/yesil_sol.png</file>
         <file>Images/yesil_yukari.png</file>
+        <file>Images/cift_kirma_390x170.png</file>
         <file>Images/Horn_aktif_50x50.png</file>
         <file>Images/Horn_Pasif_50x50.png</file>
         <file>Images/Background_Blue.png</file>
@@ -52,22 +56,19 @@
         <file>Images/Communication_error.png</file>
         <file>Images/No CAN_Bus message.png</file>
         <file>Images/telecamera.png</file>
-        <file>Images/Cift_Kirma425x275.png</file>
-        <file>Images/Tek_Kirma460x225.png</file>
-        <file>Images/background.png</file>
-        <file>Images/BlackBlue_Gradient_480x272.png</file>
-        <file>Images/Uzmanlar_Logo_225x75.png</file>
-        <file>Images/Uzmanlar_Logo_120x40.png</file>
-        <file>Images/Uzmanlar_Logo_Beyaz_60x20.png</file>
-        <file>Images/Uzmanlar_Logo_60x20.png</file>
-        <file>Images/Uzmanlar_Logo_75x25.png</file>
-        <file>Images/Uzmanlar_CiftKirma_yesill.png</file>
-        <file>Images/Uzmanlar_tekKirma_yesil.png</file>
-        <file>Images/cift_kirma_sari.png</file>
-        <file>Images/tek_kirma_sari.png</file>
-        <file>Images/logo_apex.png</file>
-        <file>Images/ayak_grubu_aktif.jpg</file>
+        <file>Images/Sag_Ayak_Secili_Kirmizi.png</file>
+        <file>Images/Sol_Ayak_Secili_Kirmizi.png</file>
+        <file>Images/MPC_tek_kirma_320x160.png</file>
+        <file>Images/MPC_sari_tek_kirma_320x160.png</file>
+        <file>Images/MPC_sari_cift_kirma_390x170.png</file>
+        <file>Images/MPC_cift_kirma_390x170.png</file>
+        <file>Images/MPC_LOGO_90x40.png</file>
+        <file>Images/MPC_lambo_tek_kirma_320x160.png</file>
+        <file>Images/MPC_lambo_cift_kirma_390x170.png</file>
+        <file>Images/DEVSAN_logo_90x40.png</file>
         <file>Images/cift_kirma.png</file>
         <file>Images/tek_kirma.png</file>
+        <file>Images/ayakgrubu_aktif.png</file>
+        <file>Images/video_camera.png</file>
     </qresource>
 </RCC>

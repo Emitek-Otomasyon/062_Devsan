@@ -1,10 +1,10 @@
 #include "scanrecotemplate.h"
 #include "tek_kirma.h"
 #include "cift_kirma.h"
-#include "startup.h"
+#include "footactive.h"
+#include "goruntu.h"
 #include "configuration.h"
 #include "scanrecoviewmaster.h"
-#include "footactive.h"
 
 DspObjectProperties currentDspObjects[NR_OF_DSP_CAN] = {
     // CAN-ID       Bytes    TT     Time     Prio
@@ -50,9 +50,9 @@ void Configuration::init() {
 
 
     viewMaster = new ScanrecoViewMaster();
-    //mViews.append(new startup()); //0
     mViews.append(new tek_kirma());  //0
     mViews.append(new cift_kirma()); //1
     mViews.append(new FootActive()); //2
+    mViews.append(new goruntu()); //3
 }
 
